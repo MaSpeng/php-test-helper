@@ -39,7 +39,10 @@ trait ObjectReflectorTrait
 
         $reflectionMethod = self::getMethod($class, $method);
 
-        return $reflectionMethod->invokeArgs($object, $args);
+        return $reflectionMethod->invokeArgs(
+            $reflectionMethod->isStatic() ? null : $object,
+            $args,
+        );
     }
 
     /**
@@ -105,7 +108,11 @@ trait ObjectReflectorTrait
     private static function getClassName(object $object): string
     {
         $class = $object::class;
-        if (!str_contains($class, 'Mock_') && !str_contains($class, 'MockObject_')) {
+        if (
+            !str_contains($class, 'Mock_')
+            && !str_contains($class, 'MockObject_')
+            && !str_contains($class, 'TestStub_')
+        ) {
             return $class;
         }
 
