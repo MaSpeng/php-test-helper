@@ -26,6 +26,48 @@ All notable changes to this project will be documented in this file, in reverse 
 
 - Drop support for PHP < 8.4
 
+## [0.4.1] - 2026-07-28
+
+### Added
+
+- Devcontainer lock file
+
+### Changed
+
+- Updated development dependencies
+- Updated GitHub Actions
+
+### Fixed
+
+- Removed no-op calls to `setAccessible`, which are deprecated as of PHP 8.5
+
+## [0.4.0] - 2025-12-22
+
+### Added
+
+- Support for PHP 8.2, 8.3, 8.4 and 8.5
+- Devcontainer for local development
+- GitHub workflows for code, markdown and YAML checks
+- Dependabot configuration
+- Composer scripts for linting, analysing and testing
+- Security policy and code owners
+
+### Changed
+
+- Updated PHPUnit to 11
+- Updated PHPStan to 2
+- Updated PHP-CS-Fixer and simplified code style configuration
+- Updated PHPUnit configuration
+- Moved tool dependencies to root `composer.json`
+- Improved type information of `ObjectReflectorTrait`
+
+### Removed
+
+- Drop support for PHP < 8.2
+- CircleCI configuration
+- Makefile
+- bamarni/composer-bin-plugin
+
 ## [0.3.0] - 2023-12-07
 
 ### Added
