@@ -17,21 +17,23 @@ on:
       - synchronize
 
 env:
-  COMPOSER_VERSION: 2.9.2
+  COMPOSER_VERSION: 2.11.4
+
+permissions:
+  contents: read
 
 jobs:
   lint-analyse-test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.operating-system }}
 
     strategy:
       matrix:
         operating-system:
           - ubuntu-latest
         php-versions:
-          - 8.2
-          - 8.3
-          - 8.4
-          - 8.5
+          - '8.4'
+          - '8.5'
+          - '8.6'
 
     name: PHP ${{ matrix.php-versions }} - Lint, Analyse and Test on ${{ matrix.operating-system }}
 
@@ -40,25 +42,27 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Setup cache environment
         id: php-extension-cache
-        uses: shivammathur/cache-extensions@v1
+        uses: shivammathur/cache-extensions@30ef46a0d5ab15b755ddba67f8240920d7f0e4ca  # 1.15.14
         with:
-          php-version: ${{ env.PHP_VERSION }}
+          php-version: ${{ matrix.php-versions }}
           extensions: ${{ env.extensions }}
           key: cache-v1
 
       - name: Restore extensions cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ${{ steps.php-extension-cache.outputs.dir }}
           key: ${{ steps.php-extension-cache.outputs.key }}
           restore-keys: ${{ steps.php-extension-cache.outputs.key }}
 
       - name: Setup PHP with PECL extensions
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a  # 2.41.0
         with:
           php-version: ${{ matrix.php-versions }}
           ini-values: zend.assertions = 1
@@ -71,28 +75,28 @@ jobs:
         run: echo "dir=$(composer config cache-files-dir)" >> ${GITHUB_OUTPUT}
 
       - name: Restore Composer cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
           key: ${{ runner.os }}-${{matrix.php-versions}}-composer-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-composer-
 
       - name: Restore PHPStan cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: var/phpstan
           key: ${{ runner.os }}-${{matrix.php-versions}}-PHPStan-V1-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-PHPStan-V1-
 
       - name: Restore PHP Coding Standards Fixer cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: var/php-cs-fixer
           key: ${{ runner.os }}-${{matrix.php-versions}}-PHPCSFIXER-V1-${{ hashFiles('**/composer.lock') }}
           restore-keys: ${{ runner.os }}-PHPCSFIXER-V1-
 
       - name: Restore PHPUnit cache
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
         with:
           path: var/phpunit/
           key: ${{ runner.os }}-${{matrix.php-versions}}-PHPUnit-V1-${{ hashFiles('**/composer.lock') }}
@@ -103,8 +107,6 @@ jobs:
 
       - name: Lint source code
         run: composer run-script -- lint-code
-        env:
-          PHP_CS_FIXER_IGNORE_ENV: 1
 
       - name: Analyse code
         run: composer run-script -- analyse-code
@@ -113,7 +115,7 @@ jobs:
         run: composer run-script -- test --coverage-clover clover.xml --coverage-text --testdox
 
       - name: Check test coverage
-        uses: johanvanhelden/gha-clover-test-coverage-check@v1
+        uses: johanvanhelden/gha-clover-test-coverage-check@2543c79a701f179bd63aa14c16c6938c509b2cec  # v1
         with:
           percentage: 100
           filename: clover.xml
