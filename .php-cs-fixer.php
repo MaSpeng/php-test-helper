@@ -9,6 +9,7 @@ $finder = (new PhpCsFixer\Finder())
 
 return (new PhpCsFixer\Config())
     ->setRiskyAllowed(true)
+    ->setUnsupportedPhpVersionAllowed(true)
     ->setRules([
         // Pre defined rule sets https://cs.symfony.com/doc/ruleSets/index.html
         '@auto:risky' => true,

@@ -20,17 +20,17 @@
     "support": {
         "issues": "https://github.com/MaSpeng/php-test-helper/issues",
         "source": "https://github.com/MaSpeng/php-test-helper",
-        "docs": "https://github.com/MaSpeng/php-test-helper/blob/master/README.md"
+        "docs": "https://github.com/MaSpeng/php-test-helper/blob/main/README.md"
     },
     "require": {
-        "php": "^8.2"
+        "php": "^8.4"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "^3.95.17",
-        "phpstan/extension-installer": "^1.4",
-        "phpstan/phpstan": "^2.2.6",
-        "phpstan/phpstan-phpunit": "^2.0.18",
-        "phpunit/phpunit": "^11.5.56",
+        "friendsofphp/php-cs-fixer": "^3.95.33",
+        "phpstan/extension-installer": "^1.4.4",
+        "phpstan/phpstan": "^2.4.1",
+        "phpstan/phpstan-phpunit": "^2.1.11",
+        "phpunit/phpunit": "^13.5",
         "roave/security-advisories": "dev-master"
     },
     "autoload": {
@@ -85,8 +85,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "0.3.x-dev",
-            "dev-develop": "0.4.x-dev"
+            "dev-main": "0.5.x-dev"
         }
     },
     "archive": {

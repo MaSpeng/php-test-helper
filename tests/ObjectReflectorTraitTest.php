@@ -14,7 +14,9 @@ use InvalidArgumentException;
 use MaSpeng\TestHelper\stub\Double;
 use MaSpeng\TestHelper\stub\Mock_Double;
 use MaSpeng\TestHelper\stub\MockObject_Double;
-use PHPUnit\Framework\Attributes\CoversClass;
+use MaSpeng\TestHelper\stub\TestStub_Double;
+use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\CoversTrait;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
@@ -22,7 +24,7 @@ use ReflectionMethod;
 /**
  * @internal
  */
-#[CoversClass(ObjectReflectorTrait::class)]
+#[CoversTrait(ObjectReflectorTrait::class)]
 final class ObjectReflectorTraitTest extends TestCase
 {
     public function testGetMethod(): void
@@ -55,6 +57,25 @@ final class ObjectReflectorTraitTest extends TestCase
 
         static::assertNull(
             $objectReflector::invokeMethod($testDouble, 'protectedMethod'),
+        );
+    }
+
+    public function testInvokeStaticMethod(): void
+    {
+        $testDouble = new class {
+            protected static function protectedStaticMethod(string $value): string
+            {
+                return $value;
+            }
+        };
+
+        $objectReflector = new class {
+            use ObjectReflectorTrait;
+        };
+
+        static::assertSame(
+            'static method value',
+            $objectReflector::invokeMethod($testDouble, 'protectedStaticMethod', ['static method value']),
         );
     }
 
@@ -156,20 +177,23 @@ final class ObjectReflectorTraitTest extends TestCase
         static::assertSame('new another private property value', $testDouble->getAnotherPrivatePropertyValue());
     }
 
+    #[AllowMockObjectsWithoutExpectations]
     public function testGetClassName(): void
     {
         $objectReflector = new class {
             use ObjectReflectorTrait;
         };
 
-        $mockClass = static::createStub(Double::class);
-
-        $getClassMethod = new ReflectionMethod(ObjectReflectorTrait::class, 'getClassName');
-        $getClassMethod->setAccessible(true);
+        $getClassMethod = new ReflectionMethod($objectReflector, 'getClassName');
 
         static::assertSame(
             Double::class,
-            $getClassMethod->invoke($objectReflector, $mockClass),
+            $getClassMethod->invoke(null, static::createStub(Double::class)),
+        );
+
+        static::assertSame(
+            Double::class,
+            $getClassMethod->invoke(null, $this->createMock(Double::class)),
         );
     }
 
@@ -185,9 +209,8 @@ final class ObjectReflectorTraitTest extends TestCase
             use ObjectReflectorTrait;
         };
 
-        $getClassMethod = new ReflectionMethod(ObjectReflectorTrait::class, 'getClassName');
-        $getClassMethod->setAccessible(true);
-        $getClassMethod->invoke($objectReflector, new $class());
+        $getClassMethod = new ReflectionMethod($objectReflector, 'getClassName');
+        $getClassMethod->invoke(null, new $class());
     }
 
     /**
@@ -201,6 +224,10 @@ final class ObjectReflectorTraitTest extends TestCase
 
         yield 'MockObject class' => [
             'class' => MockObject_Double::class,
+        ];
+
+        yield 'TestStub class' => [
+            'class' => TestStub_Double::class,
         ];
     }
 }

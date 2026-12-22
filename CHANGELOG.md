@@ -6,9 +6,25 @@ All notable changes to this project will be documented in this file, in reverse 
 
 ## [Unreleased]
 
+### Added
+
+- Support for PHP 8.6
+
+### Changed
+
+- Updated PHPUnit to 13
+- Updated development dependencies
+- Updated devcontainer to PHP 8.4
+- Pinned GitHub Actions to commit SHAs
+
+### Fixed
+
+- Resolve the original class of test stubs created by PHPUnit >= 12 (`TestStub_` prefix)
+- Avoid passing an object when invoking static methods, which is deprecated as of PHP 8.6
+
 ### Removed
 
-- Drop support for PHP < 8.2
+- Drop support for PHP < 8.4
 
 ## [0.3.0] - 2023-12-07
 
