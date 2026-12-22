@@ -86,7 +86,7 @@ composer run-script test-with-coverage
 
 ## Recommended Workflow for Contributions
 
-Your first step is to establish a public repository from which we can pull your work into the master repository. We
+Your first step is to establish a public repository from which we can pull your work into the canonical repository. We
 recommend using [GitHub](https://github.com), as that is where the component is already hosted.
 
 1. Setup a [GitHub account](http://github.com/), if you haven't yet
@@ -94,7 +94,7 @@ recommend using [GitHub](https://github.com), as that is where the component is 
 3. Clone the canonical repository locally and enter it.
 
     ```bash
-    git clone git://github.com/maspeng/php-test-helper.git
+    git clone https://github.com/maspeng/php-test-helper.git
     cd php-test-helper
     ```
 
@@ -124,9 +124,6 @@ Current branch feature/#123-description is up to date.
 $ git push {username} main:main
 ```
 
-If you're tracking other branches -- for example, the "develop" branch, where new feature development occurs -- you'll
-want to do the same operations for that branch; simply substitute  "develop" for "master".
-
 ### Working on a patch
 
 We recommend you do each new feature or bugfix in a new branch. This simplifies the task of code review as well as the
@@ -134,7 +131,7 @@ task of merging your changes into the canonical repository.
 
 A typical workflow will then consist of the following:
 
-1. Create a new local branch based off either your master or develop branch.
+1. Create a new local branch based off your `main` branch.
 2. Switch to your new local branch. (This step can be combined with the previous step with the use of `git checkout -b`.)
 3. Do some work, commit, repeat as necessary.
 4. Push the local branch to your remote repository.
@@ -163,7 +160,7 @@ Compression objects: 100% (10/10), done.
 Writing objects: 100% (12/12), 1.24KiB, done.
 Total 15 (delta 12), reused 0 (delta 0)
 To ssh://git@github.com/{username}/php-test-helper.git
-   b5442aa..f3g6a3fg  HEAD -> master
+   b5442aa..f3g6a3fg  HEAD -> hotfix/1234
 ```
 
 To send a pull request, you have two options.
@@ -177,18 +174,14 @@ as attachments to: `MaSpeng@outlook.de`
 
 #### What branch to issue the pull request against?
 
-Which branch should you issue a pull request against?
-
-- For fixes against the stable release, issue the pull request against the "master" branch.
-- For new features, or fixes that introduce new elements to the public API (such as new public methods or properties),
-issue the pull request against the "develop" branch.
+Issue all pull requests, bugfixes as well as new features, against the `main` branch.
 
 ### Branch Cleanup
 
 As you might imagine, if you are a frequent contributor, you'll start to get a ton of branches both locally and on your
 remote.
 
-Once you know that your changes have been accepted to the master repository, we suggest doing some cleanup of these branches.
+Once you know that your changes have been accepted to the canonical repository, we suggest doing some cleanup of these branches.
 
 - Local branch cleanup
 
